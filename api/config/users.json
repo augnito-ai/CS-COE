@@ -1,0 +1,125 @@
+{
+ "_readme": "Everyone who can open the roster. Use the exact Microsoft work email each person signs in with. role: manager (can allocate unassigned work in their regions), csm (own work only), admin (settings, clients, imports; cannot allocate), viewer (read only). regions: GCC, KSA, India, or * for all. csmId must match the CSM id in the roster. kekaEmployeeId is only needed for the Keka leave sync. short is the first name shown in messages such as \"Only Iyaz, Manjari or Sam can allocate this visit\".",
+ "users": [
+  {
+   "email": "iyaz@augnito.ai",
+   "name": "Mohamed Iyaz",
+   "short": "Iyaz",
+   "role": "manager",
+   "regions": [
+    "*"
+   ]
+  },
+  {
+   "email": "piyush.arya@augnito.ai",
+   "name": "Piyush Arya",
+   "short": "Piyush",
+   "role": "manager",
+   "regions": [
+    "*"
+   ]
+  },
+  {
+   "email": "manjari.y@augnito.ai",
+   "name": "Manjari Y",
+   "short": "Manjari",
+   "role": "manager",
+   "csmId": "manjari-y",
+   "regions": [
+    "India"
+   ],
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "samuel.k@augnito.ai",
+   "name": "Sam (Kingsly Samuel)",
+   "short": "Sam",
+   "role": "manager",
+   "csmId": "kingsly-samuel",
+   "regions": [
+    "GCC"
+   ],
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "vinayak.ramesh@augnito.ai",
+   "name": "Vinayak",
+   "short": "Vinayak",
+   "role": "manager",
+   "regions": [
+    "KSA"
+   ]
+  },
+  {
+   "email": "rakshith.rajpurohit@augnito.ai",
+   "name": "Rakshith",
+   "role": "admin"
+  },
+  {
+   "email": "rakesh.kl@augnito.ai",
+   "name": "Rakesh (IT)",
+   "role": "admin"
+  },
+  {
+   "email": "chethan.kumar@augnito.ai",
+   "name": "Chethan Kumar",
+   "role": "viewer"
+  },
+  {
+   "email": "sonukumar@augnito.ai",
+   "name": "Sonu Kumar",
+   "role": "csm",
+   "csmId": "sonu-kumar",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "sameer.daware@augnito.ai",
+   "name": "Sameer Daware",
+   "role": "csm",
+   "csmId": "sameer-daware",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "sagar.vyas@augnito.ai",
+   "name": "Sagar Vyas",
+   "role": "csm",
+   "csmId": "sagar-vyas",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "raghuram.r@augnito.ai",
+   "name": "Raghuram R",
+   "role": "csm",
+   "csmId": "raghuram-r",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "abhijeet.sharma@augnito.ai",
+   "name": "Abhijeet Sharma",
+   "role": "csm",
+   "csmId": "abhijeet-sharma",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "alem.medhin@augnito.ai",
+   "name": "Alem Sisay Ghebre Medhin",
+   "role": "csm",
+   "csmId": "alem-sisay",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "ibrahim.yasser@augnito.ai",
+   "name": "Ibrahim Yaser",
+   "role": "csm",
+   "csmId": "ibrahim-yaser",
+   "kekaEmployeeId": ""
+  },
+  {
+   "email": "saleh.alhuraibi@augnito.ai",
+   "name": "Saleh Salem Alhuraibi",
+   "role": "csm",
+   "csmId": "saleh-alhuraibi",
+   "kekaEmployeeId": ""
+  }
+ ]
+}

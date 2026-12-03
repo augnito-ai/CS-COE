@@ -1,0 +1,124 @@
+{
+ "csms": [
+  {
+   "id": "kingsly-samuel",
+   "name": "Sam (Kingsly Samuel)",
+   "region": "GCC",
+   "country": "UAE",
+   "base": "Dubai",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "manjari-y",
+   "name": "Manjari Y",
+   "region": "India",
+   "country": "India",
+   "base": "Bengaluru",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "sonu-kumar",
+   "name": "Sonu Kumar",
+   "region": "India",
+   "country": "India",
+   "base": "",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "sameer-daware",
+   "name": "Sameer Daware",
+   "region": "India",
+   "country": "India",
+   "base": "",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "sagar-vyas",
+   "name": "Sagar Vyas",
+   "region": "India",
+   "country": "India",
+   "base": "",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "raghuram-r",
+   "name": "Raghuram R",
+   "region": "India",
+   "country": "India",
+   "base": "",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "abhijeet-sharma",
+   "name": "Abhijeet Sharma",
+   "region": "India",
+   "country": "India",
+   "base": "",
+   "weekOff": [
+    0,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "alem-sisay",
+   "name": "Alem Sisay Ghebre Medhin",
+   "region": "KSA",
+   "country": "Saudi Arabia",
+   "base": "",
+   "weekOff": [
+    5,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "ibrahim-yaser",
+   "name": "Ibrahim Yaser",
+   "region": "KSA",
+   "country": "Saudi Arabia",
+   "base": "",
+   "weekOff": [
+    5,
+    6
+   ],
+   "active": true
+  },
+  {
+   "id": "saleh-alhuraibi",
+   "name": "Saleh Salem Alhuraibi",
+   "region": "KSA",
+   "country": "Saudi Arabia",
+   "base": "",
+   "weekOff": [
+    5,
+    6
+   ],
+   "active": true
+  }
+ ]
+}

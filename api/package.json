@@ -1,0 +1,11 @@
+{
+  "name": "augnito-cs-roster-api",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/functions/*.js",
+  "scripts": { "test": "node test/rules.test.js" },
+  "dependencies": {
+    "@azure/data-tables": "^13.2.2",
+    "@azure/functions": "^4.5.0"
+  }
+}
