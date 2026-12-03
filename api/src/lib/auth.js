@@ -27,8 +27,12 @@ async function csmsNow() {
 async function identify(request) {
   const p = principal(request);
   if (!p || !p.userDetails) return { response: { status: 401, jsonBody: { error: "Please sign in." } } };
-  const email = String(p.userDetails).trim().toLowerCase();
-  const u = users().get(email);
+  // Microsoft can identify the same person by email, UPN or preferred username; accept any of them
+  const want = /(^|\/)(emailaddress|email|upn|preferred_username|name)$/i;
+  const cands = [p.userDetails, ...(Array.isArray(p.claims) ? p.claims.filter(c => want.test(String(c.typ || ""))).map(c => c.val) : [])]
+    .map(v => String(v || "").trim().toLowerCase()).filter(v => v.includes("@"));
+  let email = cands[0] || String(p.userDetails).trim().toLowerCase(), u = null;
+  for (const c of cands) { u = users().get(c); if (u) { email = c; break; } }
   if (!u) return { response: { status: 403, jsonBody: { error: "This account doesn’t have access to the CS roster.", email } } };
   const csms = await csmsNow();
   const me = { email, name: u.name || email, role: u.role || "viewer", csmId: u.csmId || "", regions: u.regions || [] };
