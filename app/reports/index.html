@@ -35,7 +35,7 @@ async function fetchRetry(url, tries = 4) {
   const r = await fetchRetry("/api/page/reports");
   if (!r) { main.innerHTML = '<div class="msg">The service can’t be reached. Check your connection and refresh.</div>'; return; }
   if (r.status === 401) { location.href = "/.auth/login/aad?post_login_redirect_uri=/reports/"; return; }
-  if (r.status !== 403) { main.innerHTML = '<div class="msg">The service is starting up or had a problem (error ' + r.status + '). Refresh in a moment.</div>'; return; }
+  if (!r.ok && r.status !== 403) { main.innerHTML = '<div class="msg">The service is starting up or had a problem (error ' + r.status + '). Refresh in a moment.</div>'; return; }
   if (!r.ok) { const j = await r.json().catch(() => ({})); main.innerHTML = '<div class="msg"><h1>No access yet</h1><p class="lede" style="margin:0"></p></div>'; main.querySelector("p").textContent = (j.email || "This account") + " isn’t on the CS Centre of Excellence access list. Ask the admin to add you."; return; }
   const html = await r.text();
   document.open(); document.write(html); document.close();
