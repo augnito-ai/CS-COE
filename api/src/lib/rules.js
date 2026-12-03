@@ -40,7 +40,7 @@
       canEditLeave: l => !!l && l.source !== "keka" && role !== "viewer" && !isAdmin && (own(l.csm) || (isManager && covers(ctx.csmRegion(l.csm)))),
       canEditAccount: acc => !!acc && role !== "viewer" && (isAdmin || own(acc.csm) || (isManager && covers(ctx.csmRegion(acc.csm)))),
       canEditConfig: () => isAdmin || (isManager && regions.includes("*")),
-      canImport: () => isAdmin,
+      canImport: () => isAdmin || (isManager && regions.includes("*")),
       canSyncKeka: () => isAdmin || isManager,
     };
     return R;
