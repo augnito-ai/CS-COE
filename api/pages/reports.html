@@ -1933,10 +1933,21 @@ async function saveFile(name, blob){
 function cellDay(v){ if (typeof v === "number") return v > 30000 && v < 80000 ? Math.floor(v - 25569) : null; if (typeof v === "string" && /^\s*(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4})\s*$/.test(v)) return dayOf(parseWall(v)); return null; }
 function parseWeeklyPivot(aoa){
   for (let d = 0; d < Math.min(8, aoa.length); d++){
-    const row = aoa[d] || [], dateCols = row.map((v, i) => [i, cellDay(v)]).filter(x => x[1] != null && x[0] > 0);
-    if (dateCols.length < 2) continue;
-    let mRow = null; for (let k = d - 1; k >= 0 && k >= d - 2; k--){ if ((aoa[k] || []).some(v => /report/i.test(String(v ?? "")))){ mRow = aoa[k]; break; } }
+    const row = aoa[d] || [];
+    if (row.map(cellDay).filter((x, i) => x != null && i > 0).length < 2) continue;
+    // The metric labels ("Total Reports" / "Total Minutes") may sit above the dates or on the row just below them
+    let mRow = null, mBelow = false;
+    for (let k = d - 1; k >= 0 && k >= d - 2; k--){ if ((aoa[k] || []).some(v => /report/i.test(String(v ?? "")))){ mRow = aoa[k]; break; } }
+    if (!mRow && (aoa[d + 1] || []).some(v => /report/i.test(String(v ?? "")))){ mRow = aoa[d + 1]; mBelow = true; }
     if (!mRow) continue;
+    // A date can cover two columns (minutes and reports); carry it across columns that only have a metric label
+    const dateCols = []; let lastDay = null;
+    for (let i = 1; i < Math.max(row.length, mRow.length); i++){ const dv = cellDay(row[i]); if (dv != null) lastDay = dv; if (lastDay != null && (dv != null || String(mRow[i] ?? "").trim())) dateCols.push([i, lastDay]); }
+    if (dateCols.length < 2) continue;
+    // Daily exports (consecutive dates): group days into 7-day weeks counted back from the last date, so a week is always complete
+    { const days = [...new Set(dateCols.map(x => x[1]))].sort((a, b) => a - b);
+      const daily = days.length > 1 && days.slice(1).every((v, i) => v - days[i] === 1);
+      if (daily){ const last = days[days.length - 1]; for (const x of dateCols) x[1] = last - 6 - 7 * Math.floor((last - x[1]) / 7); } }
     let lab = d + 1, labRow = aoa[lab] || [];
     const isLab = r => r.some(v => /usertag|^user|doctor|employee|name/i.test(String(v ?? "")));
     if (!isLab(labRow)){ lab = d; labRow = row; }
@@ -1945,12 +1956,13 @@ function parseWeeklyPivot(aoa){
     if (uCol < 0) uCol = Math.max(0, dateCols[0][0] - 1);
     const aCol = labRow.findIndex(v => /account/i.test(String(v ?? "")));
     let metric = ""; const colMetric = {};
-    for (let i = 0; i < row.length; i++){ const mv = String(mRow[i] ?? "").trim(); if (mv) metric = mv; colMetric[i] = /report|job/i.test(metric) ? "r" : /minute|duration/i.test(metric) ? "m" : ""; }
+    for (let i = 0; i < Math.max(row.length, mRow.length); i++){ const mv = String(mRow[i] ?? "").trim(); if (mv) metric = mv; colMetric[i] = /report|job/i.test(metric) ? "r" : /minute|duration/i.test(metric) ? "m" : ""; }
     const recs = new Map();
     for (const r of aoa.slice(lab + 1)){
       const tag = String(r[uCol] ?? "").trim(); if (!tag) continue;
       const idm = tag.match(/employee\s*id\s*[:=]\s*(\d+)/i), nm = tag.match(/employee\s*name\s*[:=]\s*(.+)$/i);
-      const user = (nm ? nm[1] : tag).replace(/\s+/g, " ").trim(), id = idm ? idm[1] : "";
+      const un = tag.match(/user\s*name\s*[:=]\s*([^,]+?)\s*,\s*(.+)$/i);
+      const user = (nm ? nm[1] : un ? un[2] : tag).replace(/\s+/g, " ").trim(), id = idm ? idm[1] : un ? un[1].trim() : "";
       for (const [i, dn] of dateCols){ const kind = colMetric[i]; if (!kind) continue; const v = parseFloat(r[i]); if (!(v > 0)) continue;
         const key = tag + "|" + dn, rec = recs.get(key) || { "User": user, "Employee ID": id, "Account": aCol >= 0 ? r[aCol] : "", "Week starting": isoDn(dn), "Reports": 0, "Minutes": 0, _tag: tag };
         if (kind === "r") rec["Reports"] += v; else rec["Minutes"] += v; recs.set(key, rec); }
