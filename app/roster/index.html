@@ -126,6 +126,7 @@ details summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:13.5px
 .weeks th{font-weight:600;color:var(--muted);text-align:center;white-space:nowrap;padding:2px 4px}
 .weeks tbody th{text-align:left;color:var(--ink);padding-right:8px}
 .weeks th.un{color:var(--bad)}
+.wk-c small.wk-n{display:block;font-size:10.5px;font-weight:600;opacity:.85;margin-top:1px}
 .wk-c{text-align:center;font-weight:700;border-radius:6px;padding:6px 4px;white-space:nowrap}
 
 /* roster */
@@ -169,6 +170,10 @@ tr.unrow .rh{color:var(--bad);background:var(--bad-soft)}
 tr.unrow td.c{background:color-mix(in srgb,var(--bad-soft) 45%,var(--surface))}
 .chip{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:6px;padding:4px 6px;margin:0 0 3px;cursor:pointer;line-height:1.25;background:var(--onsite);color:var(--onsite-ink)}
 .chip.remote{background:var(--remote);color:var(--remote-ink)}
+.chip.done{opacity:.62}
+.chip.done .chip-n{text-decoration:none}
+.done-chk{padding-bottom:0}
+.win-reset{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:7px;padding:5px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
 .chip.adhoc{background:var(--adhoc);color:#fff}
 .chip.unassigned{background:var(--surface);color:var(--bad);box-shadow:inset 0 0 0 1.5px var(--bad);border:0}
 .chip-n{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
@@ -229,7 +234,7 @@ td.c.away{background:var(--sunk)}
     <div class="logo"><img src="data:image/png;base64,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" alt="Augnito" width="135" height="22"><span class="sep" aria-hidden="true"></span><span class="app">CS roster</span></div>
     <div class="who" id="who" hidden></div>
     <div class="region-switch" role="group" aria-label="Region"><button data-region="GCC" aria-pressed="true">GCC</button><button data-region="KSA" aria-pressed="false">KSA</button><button data-region="India" aria-pressed="false">India</button></div>
-    <div class="win"><label for="winStart">Planning</label><input type="date" id="winStart" aria-label="Planning starts"><span>to</span><input type="date" id="winEnd" aria-label="Planning ends"></div>
+    <div class="win"><label for="winStart">Planning</label><input type="date" id="winStart" aria-label="Planning starts"><span>to</span><input type="date" id="winEnd" aria-label="Planning ends"><button type="button" class="win-reset" id="winReset" title="Back to the default: next 8 weeks for GCC and KSA, 6 weeks for India">From today</button></div>
     <div class="bb-acts"><button class="btn" id="addWork">Book work</button><button class="btn ghost" id="xlOpen">Upload Excel</button><button class="btn ghost" id="exportBtn">Download roster</button></div>
   </div>
 </header>
@@ -296,7 +301,7 @@ break;case"<bookViews":;case"<bookViews>":;case"</bookViews>":break;case"<workbo
       canEditLeave: l => !!l && l.source !== "keka" && role !== "viewer" && !isAdmin && (own(l.csm) || (isManager && covers(ctx.csmRegion(l.csm)))),
       canEditAccount: acc => !!acc && role !== "viewer" && (isAdmin || own(acc.csm) || (isManager && covers(ctx.csmRegion(acc.csm)))),
       canEditConfig: () => isAdmin || (isManager && regions.includes("*")),
-      canImport: () => isAdmin,
+      canImport: () => isAdmin || (isManager && regions.includes("*")),
       canSyncKeka: () => isAdmin || isManager,
     };
     return R;
@@ -409,7 +414,10 @@ const DEFAULT_CONFIG = {
   ],
   keka: { connected: false },
 };
-const DEFAULT_WINDOWS = { GCC: { start: "2026-12-01", end: "2027-01-31" }, KSA: { start: "2026-12-01", end: "2026-12-31" }, India: { start: "2026-12-01", end: "2026-12-31" } };
+const _today = (() => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; })();
+const _plusDays = (iso, d) => { const t = new Date(iso + "T00:00:00Z"); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 10); };
+const WINDOW_WEEKS = { GCC: 8, KSA: 8, India: 6 };
+const DEFAULT_WINDOWS = Object.fromEntries(Object.entries(WINDOW_WEEKS).map(([r, w]) => [r, { start: _today, end: _plusDays(_today, w * 7 - 1) }]));
 
 /* ---------- dates ---------- */
 const toD = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
@@ -429,7 +437,7 @@ const state = {
   loaded: false, readOnly: false,
   acctFilter: { q: "", csm: "", tier: "", stage: "", unconfirmed: false },
 };
-try { const v = JSON.parse(localStorage.getItem("csroster:ui") || "{}"); if (v.region) state.region = v.region; if (v.view) state.view = v.view; if (v.windows) state.windows = { ...state.windows, ...v.windows }; } catch {}
+try { const v = JSON.parse(localStorage.getItem("csroster:ui") || "{}"); if (v.region) state.region = v.region; if (v.view) state.view = v.view; /* planning dates always start from today */ } catch {}
 function saveUi() { try { localStorage.setItem("csroster:ui", JSON.stringify({ region: state.region, view: state.view, windows: state.windows })); } catch {} }
 
 function cfg() {
@@ -654,11 +662,11 @@ function buildModel() {
   for (const k of cap) {
     const perDayGap = k.working > 0 ? k.gap / k.working : 0;
     for (const w of weeks) {
-      let wk = 0, s = 0, g = 0, aw = 0; const awayIn = {};
-      for (const d of range(w, addDays(w, 6))) if (dset.has(d)) { const st = dayStatus(k.c, d); if (st.kind === "work" || st.kind === "pending") { wk++; g += perDayGap; } const cx = cell[k.c.id]?.[d]; if (cx) { s += cx.load; for (const a of cx.acts) { const r = actRegion(a); if (r && r !== region) { aw += a.effort; { const lbl = a.country === "Saudi Arabia" ? "KSA" : (a.country || r); awayIn[lbl] = (awayIn[lbl] || 0) + a.effort; } } } } }
+      let wk = 0, s = 0, g = 0, aw = 0, lv = 0, lp = 0; const awayIn = {};
+      for (const d of range(w, addDays(w, 6))) if (dset.has(d)) { const st = dayStatus(k.c, d); if (st.kind === "leave") lv++; if (st.kind === "pending") lp++; if (st.kind === "work" || st.kind === "pending") { wk++; g += perDayGap; } const cx = cell[k.c.id]?.[d]; if (cx) { s += cx.load; for (const a of cx.acts) { const r = actRegion(a); if (r && r !== region) { aw += a.effort; { const lbl = a.country === "Saudi Arabia" ? "KSA" : (a.country || r); awayIn[lbl] = (awayIn[lbl] || 0) + a.effort; } } } } }
       const pl = k.c.borrowed ? 0 : wk * (1 - buffer);
       const awayRegion = Object.entries(awayIn).sort((x, y) => y[1] - x[1])[0]?.[0] || "";
-      (weekly[k.c.id] ||= {})[w] = { working: wk, plannable: pl, booked: s, routine: g, away: aw, awayRegion, committed: s + g, util: pl > 0 ? (s + g) / pl : (s + g > 0 ? Infinity : 0) };
+      (weekly[k.c.id] ||= {})[w] = { working: wk, leave: lv, pendingLeave: lp, plannable: pl, booked: s, routine: g, away: aw, awayRegion, committed: s + g, util: pl > 0 ? (s + g) / pl : (s + g > 0 ? Infinity : 0) };
     }
   }
   // daily pressure: onsite demand vs people available in region
@@ -720,6 +728,9 @@ function buildIssues(m) {
     else if (k.sched > k.working + 0.05) add("high", `${nm} is overbooked`, `${plural(k.sched, "day")} booked against ${plural(k.working, "working day")}.`, { csm: k.c.id });
     else if (k.sched > k.plannable + 0.05) add("med", `${nm} is fully booked`, `${plural(k.sched, "day")} booked out of ${plural(k.working, "working day")}, leaving no time for ad hoc work${k.gap > 0.05 ? ` or the ${plural(k.gap, "day")} of routine visits ${nm}’s own clients need. Someone else has to cover those clients` : ""}.`, { csm: k.c.id });
   }
+  { const today = toIso(new Date()), people = new Set(m.rows.map(r => r.id));
+    const open = m.acts.filter(a => a.csm && people.has(a.csm) && a.end < today && a.status !== "done");
+    if (open.length) add("info", `${open.length} past booking${open.length === 1 ? " isn’t" : "s aren’t"} marked completed yet`, `CSMs can open each one on the Roster and tick “Mark as completed”.`, {}); }
   // borrowing
   for (const k of m.cap) if (k.c.borrowed && k.sched > 0) add("info", `${shortName(k.c.id)} is covering ${m.region} for ${plural(k.sched, "day")}`, `Those days come out of ${k.c.region}’s capacity.`, { csm: k.c.id });
   // key clients without a visit
@@ -816,12 +827,12 @@ function renderOverview(m) {
         <i class="avail" style="width:${w(k.plannable)}"></i>
         <i class="booked" style="width:${w(Math.min(k.sched, maxScale))}"></i>
       </div>
-      <div class="p-nums">${k.c.borrowed ? `${plural(k.sched, "working day")} in ${esc(m.region)} between ${fmtRange(m.win.start, m.win.end)}${(() => { const sp = m.acts.filter(a => a.csm === k.c.id && actRegion(a) === m.region); if (!sp.length) return ""; const s0 = sp.reduce((x, a) => a.start < x ? a.start : x, "9999"), e0 = sp.reduce((x, a) => a.end > x ? a.end : x, "0000"); return (s0 < m.win.start || e0 > m.win.end) ? `. Whole booking: ${fmtRange(s0, e0)}` : ""; })()}` : `<b>${fmtD(k.sched)}</b> booked${k.away > 0.05 ? ` (${fmtD(k.away)} in ${esc(k.awayRegion)})` : ""}${k.gap > 0.05 ? ` + <b>${fmtD(k.gap)}</b> routine` : ""} of <b>${fmtD(k.plannable)}</b> days`}</div>
+      <div class="p-nums">${k.c.borrowed ? `${plural(k.sched, "working day")} in ${esc(m.region)} between ${fmtRange(m.win.start, m.win.end)}${(() => { const sp = m.acts.filter(a => a.csm === k.c.id && actRegion(a) === m.region); if (!sp.length) return ""; const s0 = sp.reduce((x, a) => a.start < x ? a.start : x, "9999"), e0 = sp.reduce((x, a) => a.end > x ? a.end : x, "0000"); return (s0 < m.win.start || e0 > m.win.end) ? `. Whole booking: ${fmtRange(s0, e0)}` : ""; })()}` : `<b>${fmtD(k.sched)}</b> booked${k.away > 0.05 ? ` (${fmtD(k.away)} in ${esc(k.awayRegion)})` : ""}${k.gap > 0.05 ? ` + <b>${fmtD(k.gap)}</b> routine` : ""} of <b>${fmtD(k.plannable)}</b> days${k.leave ? ` · on leave ${plural(k.leave, "working day")}` : ""}`}</div>
     </li>`;
   }).join("");
   const weekHead = m.weeks.map(w => `<th scope="col">${fmtDate(w < m.win.start ? m.win.start : w)}</th>`).join("");
   const borrowedRows = m.cap.filter(k => k.c.borrowed).map(k => `<tr><th scope="row">${esc(shortName(k.c.id))} <small class="muted">from ${esc(k.c.region)}</small></th>${m.weeks.map(w => { let n = 0; for (const d of range(w, addDays(w, 6))) { const cx = m.cell[k.c.id]?.[d]; if (m.dset.has(d) && cx) n += cx.acts.filter(a => actRegion(a) === m.region).reduce((t, a) => t + a.effort, 0); } return `<td class="wk-c ${n ? "s-info" : "s-muted"}">${n ? plural(n, "day") : "–"}</td>`; }).join("")}</tr>`).join("");
-  const weekRows = borrowedRows + m.cap.filter(k => !k.c.borrowed).map(k => `<tr><th scope="row">${esc(shortName(k.c.id))}</th>${m.weeks.map(w => { const x = m.weekly[k.c.id][w]; const ww = weekWord(x); return `<td class="wk-c s-${ww.cls}" title="${fmtD(x.booked)} booked, ${fmtD(x.plannable)} available after the buffer">${ww.word}</td>`; }).join("")}</tr>`).join("");
+  const weekRows = borrowedRows + m.cap.filter(k => !k.c.borrowed).map(k => `<tr><th scope="row">${esc(shortName(k.c.id))}</th>${m.weeks.map(w => { const x = m.weekly[k.c.id][w]; const ww = weekWord(x); const note = x.leave && ww.word !== "Away" ? `${x.leave}d leave` : x.pendingLeave ? `${x.pendingLeave}d leave?` : ""; return `<td class="wk-c s-${ww.cls}" title="${fmtD(x.booked)} booked, ${fmtD(x.plannable)} available after the buffer${x.leave ? `, ${x.leave} day${x.leave === 1 ? "" : "s"} on leave` : ""}${x.pendingLeave ? `, ${x.pendingLeave} day${x.pendingLeave === 1 ? "" : "s"} of leave pending approval (still counted as available)` : ""}">${ww.word}${note ? `<small class="wk-n">${note}</small>` : ""}</td>`; }).join("")}</tr>`).join("");
   const unRow = m.unassigned.length ? `<tr><th scope="row" class="un">Nobody assigned</th>${m.weeks.map(w => { let n = 0; for (const a of m.unassigned) for (const d of range(a.start, a.end)) if (m.dset.has(d) && weekStart(d) === w) n += a.effort; return `<td class="wk-c ${n ? "s-bad" : "s-muted"}">${n ? plural(n, "day") : "–"}</td>`; }).join("")}</tr>` : "";
   const decisions = m.issues.filter(i => i.sev !== "info");
   const notes = m.issues.filter(i => i.sev === "info");
@@ -861,9 +872,10 @@ function chip(a) {
   const acc = accIndex()[a.accountId];
   const name = acc ? accLabel(acc) : (a.title || a.type);
   const r = actRegion(a), away = r && r !== state.region;
-  const cls = ["chip", a.mode === "Remote" ? "remote" : "onsite", a.csm ? "" : "unassigned", a.type === "Ad hoc" ? "adhoc" : ""].join(" ");
-  const tip = `${name}\n${a.type}${a.mode === "Remote" ? " (remote)" : ""}${a.location ? ", " + a.location : ""}${a.country ? ", " + a.country : ""}\n${fmtRange(a.start, a.end)}${a.effort !== 1 ? `, ${a.effort === 0.5 ? "half day" : "two hours"} a day` : ""}${a.notes ? "\n" + a.notes : ""}\nClick to edit`;
-  return `<button class="${cls}" data-act="${esc(a.id)}" title="${esc(tip)}"><span class="chip-n">${esc(name)}</span><span class="chip-t">${esc(a.type)}${away ? ` · ${esc(a.country)}` : ""}${a.start !== a.end ? ` · ${fmtRange(a.start, a.end)}` : ""}</span></button>`;
+  const done = a.status === "done";
+  const cls = ["chip", a.mode === "Remote" ? "remote" : "onsite", a.csm ? "" : "unassigned", a.type === "Ad hoc" ? "adhoc" : "", done ? "done" : ""].join(" ");
+  const tip = `${name}\n${a.type}${a.mode === "Remote" ? " (remote)" : ""}${a.location ? ", " + a.location : ""}${a.country ? ", " + a.country : ""}\n${fmtRange(a.start, a.end)}${a.effort !== 1 ? `, ${a.effort === 0.5 ? "half day" : "two hours"} a day` : ""}${a.notes ? "\n" + a.notes : ""}${done ? "\nCompleted" : ""}\nClick to edit`;
+  return `<button class="${cls}" data-act="${esc(a.id)}" title="${esc(tip)}"><span class="chip-n">${done ? "✓ " : ""}${esc(name)}</span><span class="chip-t">${esc(a.type)}${away ? ` · ${esc(a.country)}` : ""}${a.start !== a.end ? ` · ${fmtRange(a.start, a.end)}` : ""}</span></button>`;
 }
 
 function renderRoster(m) {
@@ -948,7 +960,7 @@ function renderLeave(m) {
   const C = m.C;
   const lv = Object.entries(state.leaves).map(([id, l]) => ({ ...l, id })).sort((a, b) => a.start.localeCompare(b.start));
   const regionIds = new Set(C.csms.filter(c => c.region === m.region).map(c => c.id));
-  const mine = lv.filter(l => regionIds.has(l.csm));
+  const shown = new Set([...regionIds, ...m.rows.map(r => r.id), ...(state.me?.csmId ? [state.me.csmId] : [])]); const mine = lv.filter(l => shown.has(l.csm)); // region team, anyone covering it, and always your own leave
   const hol = C.holidays.slice().sort((a, b) => a.date.localeCompare(b.date));
   $("#main").innerHTML = `
     <section class="panel keka">
@@ -1026,6 +1038,7 @@ function openActivity(a = {}) {
     </div>
     <label class="fld"><span>City or site</span><input name="location" value="${esc(a.location || "")}" placeholder="e.g. Dubai, Al Quoz"></label>
     <label class="fld"><span>Notes</span><textarea name="notes" rows="2">${esc(a.notes || "")}</textarea></label>
+    ${isNew ? "" : `<label class="chk done-chk"><input type="checkbox" name="done" ${a.status === "done" ? "checked" : ""}> Mark as completed${a.status === "done" && a.completedAt ? ` <span class="muted small">(marked ${esc(fmtDate(a.completedAt.slice(0, 10)))})</span>` : ""}</label>`}
     ${readOnly ? `<p class="banner">${before && !before.csm ? `Only ${esc(allocatorsText(actRegion(before)))} can allocate this visit.` : `Only ${esc(shortName(before?.csm))} or their manager can change this.`}</p>` : !canAlloc && Store.mode === "azure" ? `<p class="hint">You can book work for yourself, or leave it with nobody so a manager can allocate it.</p>` : ""}
     <p class="sumline" id="actSum" aria-live="polite"></p>
     <p class="err" id="actErr" role="alert"></p>
@@ -1060,7 +1073,7 @@ function openActivity(a = {}) {
     if (range(v.start, v.end).length > 120) { $("#actErr").textContent = "Keep one entry under four months. Split longer work into parts."; return; }
     const hit = accs.find(x => x.name === v.account);
     if (readOnly) return;
-    const doc = { accountId: hit ? hit.id : "", title: hit ? "" : v.account, type: hit ? v.type : (v.type === "Follow-up" ? "Ad hoc" : v.type), csm: v.csm, start: v.start, end: v.end, mode: v.mode, effort: Number(v.effort), country: v.country, location: v.location, notes: v.notes, source: a.source || "app", updatedAt: new Date().toISOString() };
+    const doc = { accountId: hit ? hit.id : "", title: hit ? "" : v.account, type: hit ? v.type : (v.type === "Follow-up" ? "Ad hoc" : v.type), csm: v.csm, start: v.start, end: v.end, mode: v.mode, effort: Number(v.effort), country: v.country, location: v.location, notes: v.notes, source: a.source || "app", status: v.done ? "done" : "", completedAt: v.done ? (a.status === "done" && a.completedAt ? a.completedAt : new Date().toISOString()) : "", updatedAt: new Date().toISOString() };
     if (!p.canSaveActivity(before ? { ...before } : null, doc)) { $("#actErr").textContent = (before && (before.csm || "") !== doc.csm) ? `Only ${allocatorsText(actRegion(doc))} can allocate work to someone else.` : "You can only book or change your own work."; return; }
     if (await Store.put("activities", a.id || newId("act"), doc)) { d.close(); toast(isNew ? "Work added." : "Changes saved."); }
   };
@@ -1457,6 +1470,7 @@ document.addEventListener("click", e => {
   if (t.closest("#addClient")) { openClient(); return; }
   if (t.closest("#addLeave")) { openLeave({}); return; }
   if (t.closest("#addCsm")) { openCsm(); return; }
+  if (t.closest("#winReset")) { state.windows[state.region] = { ...DEFAULT_WINDOWS[state.region] }; saveUi(); renderAll(); return; }
   if (t.closest("#exportBtn")) { exportCsv(); return; }
   if (t.closest("#xlOpen")) { if (P().role === "viewer") { toast("You have view-only access."); return; } openImport(); return; }
   if (t.closest("#backupBtn")) { backup(); return; }
