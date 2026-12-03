@@ -10,6 +10,7 @@ function activity(d) {
     start: str(d.start, 10), end: str(d.end, 10), mode: d.mode === "Remote" ? "Remote" : "Onsite",
     effort: [1, 0.5, 0.25].includes(num(d.effort, 1)) ? num(d.effort, 1) : 1,
     country: str(d.country, 60), location: str(d.location, 120), notes: str(d.notes, 1000), source: str(d.source, 80) || "app",
+    status: d.status === "done" ? "done" : "", completedAt: d.status === "done" ? str(d.completedAt, 40) : "",
   };
   if (!DATE.test(a.start) || !DATE.test(a.end) || a.end < a.start) throw bad("Check the start and end dates.");
   if (!a.accountId && !a.title) throw bad("Pick a client or describe the work.");
